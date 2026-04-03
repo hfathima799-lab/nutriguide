@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuide – Smart Diet & Wellness</title>
+
+    
+    <style>
+
+      
+        :root {
+            --green:      #b5e3c4;
+            --green-dark: #3a9e6f;
+            --peach:      #ffd9c2;
+            --lilac:      #d9cff5;
+            --white:      #ffffff;
+            --bg:         #f9f6ff;
+            --text:       #2e2e2e;
+            --muted:      #777777;
+            --border:     #e0d8f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* NAVIGATION BAR */
+        .navbar {
+            background-color: var(--white);
+            border-bottom: 2px solid var(--border);
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--green);
+            color: var(--green-dark);
+        }
+
+        .nav-links a.active {
+            background-color: var(--green);
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--green-dark);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #2d7a56;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--green-dark);
+            color: var(--green-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--green-dark);
+            color: var(--white);
+        }
+
+        /* LAYOUT HELPERS */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section { padding: 70px 0; }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
+        .two-col {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .two-col.reverse { flex-direction: row-reverse; }
+
+        /* CARDS */
+        .card-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 24px;
+            flex: 1 1 260px;
+            max-width: 320px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* PAGE VISIBILITY */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* PAGE HEADER BANNER */
+        .page-header {
+            padding: 50px 0 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* HOME — HERO */
+        .hero {
+            width: 100vw;
+            padding: 80px 0 60px;
+            overflow: hidden;
+        }
+
+        .hero-content { flex: 1 1 320px; }
+
+        .hero-content h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .hero-content h1 span { color: var(--green-dark); }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            margin-bottom: 28px;
+            max-width: 440px;
+        }
+
+        .hero-image { flex: 1 1 300px; max-width: 440px; }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            max-height: 600px;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        /* INFO STRIP */
+        .info-strip {
+            background-color: var(--green);
+            padding: 60px 0;
+        }
+
+        .info-strip img { border-radius: 16px; max-width: 380px; width: 100%; }
+
+        .info-text { flex: 1 1 300px; }
+
+        .info-text h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 14px; }
+
+        .info-text .point {
+            font-size: 0.95rem;
+            color: #3a4a3a;
+            margin-bottom: 10px;
+            padding-left: 16px;
+            border-left: 3px solid var(--green-dark);
+        }
+
+        /* GALLERY */
+        .gallery { background-color: var(--white); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 14px;
+            transition: transform 0.2s;
+        }
+
+        .gallery-grid img:hover { transform: scale(1.03); }
+
+        /* FEATURES */
+        .features { background-color: var(--bg); }
+        .card1 { border-top: 4px solid var(--green-dark); }
+        .card2 { border-top: 4px solid #9b74e0; }
+        .card3 { border-top: 4px solid #e07a3a; }
+
+        /* BMI PAGE */
+        #page-bmi { background: linear-gradient(135deg, #edf8f3 0%, #ece8ff 100%); }
+
+        .bmi-page-inner { padding: 60px 0; }
+
+        .bmi-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px 36px;
+            max-width: 520px;
+            margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+        }
+
+        .bmi-card h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .bmi-card .subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: var(--bg);
+            color: var(--text);
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--green-dark);
+        }
+
+        .form-row { display: flex; gap: 16px; }
+        .form-row .form-group { flex: 1; }
+
+        .error-msg {
+            background-color: #ffeaea;
+            border: 1px solid #f4aaaa;
+            color: #c0392b;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            text-align: center;
+            display: none;
+        }
+
+        .btn-full {
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+            font-size: 1.05rem;
+            margin-top: 8px;
+        }
+
+        #bmiResult {
+            margin-top: 32px;
+            padding-top: 28px;
+            border-top: 2px dashed var(--border);
+            display: none;
+        }
+
+        .bmi-number {
+            font-size: 4.5rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .bmi-label-wrap { text-align: center; margin-bottom: 22px; }
+
+        .bmi-label {
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 6px 22px;
+            border-radius: 30px;
+        }
+
+        .advice-box {
+            background-color: var(--bg);
+            border-left: 5px solid var(--green-dark);
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin-top: 18px;
+        }
+
+        .advice-box h4 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+
+        .advice-box ul { list-style: none; padding: 0; }
+
+        .advice-box ul li {
+            font-size: 0.92rem;
+            color: #444;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .advice-box ul li:last-child { border-bottom: none; }
+
+        .advice-box ul li::before {
+            content: "— ";
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+
+        /* DIET PAGE */
+        .meal-section { padding: 60px 0; }
+        .meal-section:nth-child(odd)  { background-color: var(--white); }
+        .meal-section:nth-child(even) { background-color: var(--bg); }
+
+        .meal-image { flex: 1 1 280px; max-width: 420px; }
+
+        .meal-image img {
+            width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+        }
+
+        .meal-text { flex: 1 1 280px; }
+
+        .meal-badge {
+            display: inline-block;
+            background-color: var(--green);
+            color: var(--green-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .meal-text h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: 14px; }
+
+        .meal-text p { font-size: 0.95rem; color: var(--muted); margin-bottom: 10px; line-height: 1.7; }
+
+        .food-list { list-style: none; padding: 0; margin-top: 14px; }
+
+        .food-list li {
+            font-size: 0.92rem;
+            padding: 7px 0;
+            color: var(--text);
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .food-list li:last-child { border-bottom: none; }
+
+        .cal-note { margin-top: 14px; font-size: 0.88rem; color: var(--muted); }
+        .cal-note strong { color: var(--text); }
+
+        .snack-section { background-color: var(--peach); padding: 60px 0; }
+
+        /* TIPS PAGE */
+        .tips-section { padding: 60px 0; background-color: var(--white); }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 22px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .tip-card:nth-child(1) { border-top: 4px solid #3b9bd8; }
+        .tip-card:nth-child(2) { border-top: 4px solid #3a9e6f; }
+        .tip-card:nth-child(3) { border-top: 4px solid #9b74e0; }
+        .tip-card:nth-child(4) { border-top: 4px solid #e07a3a; }
+        .tip-card:nth-child(5) { border-top: 4px solid #d64444; }
+
+        .tip-number {
+            position: absolute;
+            top: 10px; right: 16px;
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(0,0,0,0.04);
+            line-height: 1;
+            user-select: none;
+        }
+
+        .tip-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tip-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+
+        .tip-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+        .image-strip { background-color: var(--lilac); padding: 50px 0; }
+
+        .image-strip-inner {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .image-strip img {
+            flex: 1 1 200px;
+            max-width: 320px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+        }
+
+        .image-strip-text { flex: 1 1 240px; }
+
+        .image-strip-text h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; }
+
+        .image-strip-text p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* =============================================
+           CONTACT PAGE STYLES
+           ============================================= */
+
+        /* Page background */
+        #page-contact {
+            background: linear-gradient(135deg, #e8f8ef 0%, #ede8ff 100%);
+            min-height: 80vh;
+            padding: 60px 0;
+        }
+
+        /* Two-column layout: info left, form right */
+        .contact-wrapper {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            margin-top: 40px;
+        }
+
+        /* Left column — contact info */
+        .contact-info {
+            flex: 1 1 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Each info item box */
+        .contact-info-item {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 22px;
+        }
+
+        .contact-info-item h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .contact-info-item p {
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+
+        /* Right column — the form card */
+        .contact-form-card {
+            flex: 2 1 360px;
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px 36px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+        }
+
+        .contact-form-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .contact-form-card .subtitle {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        /* Contact textarea */
+        .contact-form-card textarea {
+            width: 100%;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: var(--bg);
+            color: var(--text);
+            outline: none;
+            resize: vertical;
+            min-height: 120px;
+            transition: border 0.2s;
+        }
+
+        .contact-form-card textarea:focus {
+            border-color: var(--green-dark);
+        }
+
+        /* Success message (shown after form submit) */
+        .contact-success {
+            display: none;
+            background-color: #d9f5e7;
+            border: 1px solid #a3dfc0;
+            color: #2a7a50;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--white);
+            border-top: 2px solid var(--border);
+            text-align: center;
+            padding: 24px;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 60px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 12px; padding: 16px 20px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .two-col, .two-col.reverse { flex-direction: column; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .card { max-width: 100%; }
+            .hero-content h1 { font-size: 1.8rem; }
+            .form-row { flex-direction: column; }
+            .contact-wrapper { flex-direction: column; }
+            .contact-form-card { padding: 28px 20px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="logo" onclick="showPage('home')">NutriGuide</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')"    id="nav-home"    class="active">Home</a></li>
+            <li><a onclick="showPage('bmi')"     id="nav-bmi">BMI Calculator</a></li>
+            <li><a onclick="showPage('diet')"    id="nav-diet">Diet Plans</a></li>
+            <li><a onclick="showPage('tips')"    id="nav-tips">Health Tips</a></li>
+            <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- =============================================
+         PAGE: HOME  (unchanged)
+         ============================================= -->
+    <div id="page-home" class="page active">
+
+        <section class="hero">
+            <div class="container">
+                <div class="two-col">
+                    <div class="hero-content">
+                        <h1>Your Journey to <span>Better Health</span> Starts Here</h1>
+                        <p>Personalized diet plans, BMI tracking, and expert health tips — all in one place. Start living healthier today with NutriGuide.</p>
+                        <button class="btn" onclick="showPage('bmi')">Calculate My BMI</button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="images/Bowl1.jpeg" alt="Healthy Food Image 1">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-strip">
+            <div class="container">
+                <div class="two-col">
+                    <img src="images/Wellness2.jpeg" alt="Wellness Image 2">
+                    <div class="info-text">
+                        <h2>Why Choose NutriGuide?</h2>
+                        <p class="point">Calculate your BMI and get personalised advice instantly.</p>
+                        <p class="point">Access simple, healthy meal plans for every goal.</p>
+                        <p class="point">Learn practical tips to build lifelong healthy habits.</p>
+                        <p class="point">Completely free and beginner-friendly.</p>
+                        <br>
+                        <button class="btn btn-outline" onclick="showPage('diet')">View Diet Plans</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section gallery">
+            <div class="container">
+                <h2 class="section-title">Eat Well, Live Well</h2>
+                <p class="section-subtitle">Browse healthy meal inspiration</p>
+                <div class="gallery-grid">
+                    <img src="images/healthymeal1.jpeg" alt="Healthy Meal 1">
+                    <img src="images/healthymeal2.jpeg" alt="Healthy Meal 2">
+                    <img src="images/healthymeal3.jpeg" alt="Healthy Meal 3">
+                </div>
+            </div>
+        </section>
+
+        <section class="section features">
+            <div class="container">
+                <h2 class="section-title">What NutriGuide Offers</h2>
+                <p class="section-subtitle">Everything you need for a healthier lifestyle</p>
+                <div class="card-row">
+                    <div class="card card1">
+                        <h3>BMI Calculator</h3>
+                        <p>Enter your age, gender, height and weight. Get your BMI instantly with personalised health advice.</p>
+                        <br>
+                        <button class="btn" onclick="showPage('bmi')">Try Now</button>
+                    </div>
+                    <div class="card card2">
+                        <h3>Diet Plans</h3>
+                        <p>Explore simple breakfast, lunch, and dinner ideas designed to keep you healthy and energised.</p>
+                        <br>
+                        <button class="btn" onclick="showPage('diet')">Explore</button>
+                    </div>
+                    <div class="card card3">
+                        <h3>Health Tips</h3>
+                        <p>Quick, practical wellness tips — from drinking more water to building better sleep habits.</p>
+                        <br>
+                        <button class="btn" onclick="showPage('tips')">Read Tips</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <!-- End Home Page -->
+
+
+    <!-- =============================================
+         PAGE: BMI CALCULATOR  (unchanged)
+         ============================================= -->
+    <div id="page-bmi" class="page">
+        <div class="bmi-page-inner">
+            <div class="container">
+                <div class="bmi-card">
+                    <h2>BMI Calculator</h2>
+                    <p class="subtitle">Enter your details to find your Body Mass Index</p>
+                    <div class="error-msg" id="bmiError"></div>
+                    <div class="form-group">
+                        <label for="age">Age (years)</label>
+                        <input type="number" id="age" placeholder="e.g. 22" min="1" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">-- Select Gender --</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" placeholder="e.g. 170" min="50" max="250">
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="e.g. 65" min="10" max="400">
+                        </div>
+                    </div>
+                    <button class="btn btn-full" onclick="calculateBMI()">Calculate BMI</button>
+                    <div id="bmiResult">
+                        <div class="bmi-number" id="bmiNumber"></div>
+                        <div class="bmi-label-wrap">
+                            <span class="bmi-label" id="bmiLabel"></span>
+                        </div>
+                        <div class="advice-box" id="adviceBox">
+                            <h4 id="adviceTitle"></h4>
+                            <ul id="adviceList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End BMI Page -->
+
+
+    <!-- =============================================
+         PAGE: DIET PLANS  (unchanged)
+         ============================================= -->
+    <div id="page-diet" class="page">
+
+        <div class="page-header" style="background: linear-gradient(135deg, #e2f5ea 0%, #ede8ff 100%);">
+            <h1>Healthy Diet Plans</h1>
+            <p>Simple, balanced meal ideas for breakfast, lunch, dinner, and snacks to fuel your day.</p>
+        </div>
+
+        <div class="meal-section">
+            <div class="container">
+                <div class="two-col">
+                    <div class="meal-image">
+                        <img src="images/breakfast.jpeg" alt="Healthy Breakfast">
+                    </div>
+                    <div class="meal-text">
+                        <span class="meal-badge">Breakfast</span>
+                        <h2>Start Your Day Right</h2>
+                        <p>A nutritious breakfast boosts energy, improves focus, and prevents unhealthy snacking later in the day.</p>
+                        <ul class="food-list">
+                            <li>Oatmeal with fresh berries and honey</li>
+                            <li>Two boiled or scrambled eggs</li>
+                            <li>One banana or seasonal fruit</li>
+                            <li>A glass of low-fat milk or yogurt</li>
+                            <li>A small handful of mixed nuts</li>
+                        </ul>
+                        <p class="cal-note"><strong>Approx. calories:</strong> 400 – 450 kcal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="meal-section">
+            <div class="container">
+                <div class="two-col reverse">
+                    <div class="meal-image">
+                        <img src="images/lunch.jpeg" alt="Healthy Lunch">
+                    </div>
+                    <div class="meal-text">
+                        <span class="meal-badge" style="background:var(--lilac);color:#6b3fa0;">Lunch</span>
+                        <h2>Power Through the Afternoon</h2>
+                        <p>A balanced lunch keeps energy stable and prevents the mid-afternoon slump. Focus on protein, fibre, and healthy carbs.</p>
+                        <ul class="food-list">
+                            <li>Grilled chicken breast or baked fish</li>
+                            <li>Brown rice or whole wheat bread</li>
+                            <li>Steamed broccoli or mixed vegetables</li>
+                            <li>Mixed green salad with olive oil dressing</li>
+                            <li>One piece of fruit for dessert</li>
+                        </ul>
+                        <p class="cal-note"><strong>Approx. calories:</strong> 550 – 600 kcal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="meal-section">
+            <div class="container">
+                <div class="two-col">
+                    <div class="meal-image">
+                        <img src="images/dinner.jpeg" alt="Healthy Dinner">
+                    </div>
+                    <div class="meal-text">
+                        <span class="meal-badge" style="background:var(--peach);color:#b05a10;">Dinner</span>
+                        <h2>A Light and Nourishing Evening Meal</h2>
+                        <p>Keep dinner light and easy to digest. Avoid heavy fats and sugars at night to support better sleep and weight management.</p>
+                        <ul class="food-list">
+                            <li>Baked salmon or lentil soup</li>
+                            <li>Sweet potato or whole grain pasta</li>
+                            <li>Roasted carrots and zucchini</li>
+                            <li>Whole wheat wrap with vegetables</li>
+                            <li>Warm water with lemon or herbal tea</li>
+                        </ul>
+                        <p class="cal-note"><strong>Approx. calories:</strong> 450 – 500 kcal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="snack-section">
+            <div class="container">
+                <h2 class="section-title">Healthy Snack Ideas</h2>
+                <p class="section-subtitle">Smart bites between meals to curb cravings</p>
+                <div class="card-row">
+                    <div class="card">
+                        <h3>Apple and Peanut Butter</h3>
+                        <p>Sliced apple with one tablespoon of peanut butter. A great combo of fibre and healthy fat.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Mixed Nuts</h3>
+                        <p>A small handful of almonds, walnuts, and cashews. Packed with good fats and protein.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Greek Yogurt</h3>
+                        <p>Greek yogurt with a drizzle of honey and a few berries — high in protein and probiotics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- End Diet Page -->
+
+
+    <!-- =============================================
+         PAGE: HEALTH TIPS  (unchanged)
+         ============================================= -->
+    <div id="page-tips" class="page">
+
+        <div class="page-header" style="background: linear-gradient(135deg, #fff3ed 0%, #e8f5e9 100%);">
+            <h1>Health Tips</h1>
+            <p>Simple, practical habits that make a big difference to your health and wellbeing.</p>
+        </div>
+
+        <section class="tips-section">
+            <div class="container">
+                <h2 class="section-title">Top Wellness Tips</h2>
+                <p class="section-subtitle">Start with one tip today and build from there</p>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-number">01</div>
+                        <img class="tip-img" src="images/water.jpeg" alt="Drink Water Tip">
+                        <h3>Drink More Water</h3>
+                        <p>Aim for 8 to 10 glasses of water daily. Proper hydration boosts metabolism, improves skin, and helps the kidneys flush out toxins.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">02</div>
+                        <img class="tip-img" src="images/exercise.jpeg" alt="Exercise Tip">
+                        <h3>Exercise Every Day</h3>
+                        <p>Just 30 minutes of movement daily — walking, cycling, or swimming — improves heart health, lifts your mood, and helps maintain a healthy weight.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">03</div>
+                        <img class="tip-img" src="images/fruitsveggies.jpeg" alt="Fruits and Vegetables">
+                        <h3>Eat Fruits and Vegetables</h3>
+                        <p>Fill half your plate with colourful fruits and vegetables. They are rich in vitamins, minerals, antioxidants, and fibre that protect you from disease.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">04</div>
+                        <img class="tip-img" src="images/enoughsleep.jpeg" alt="Sleep Well">
+                        <h3>Get Enough Sleep</h3>
+                        <p>Adults need 7 to 9 hours of sleep per night. Good sleep regulates hunger hormones, repairs muscles, and sharpens mental focus.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">05</div>
+                        <img class="tip-img" src="images/stressrelief.jpeg" alt="Manage Stress">
+                        <h3>Manage Stress</h3>
+                        <p>Chronic stress causes overeating and weight gain. Try deep breathing, meditation, or yoga for 10 minutes daily to calm your mind.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="image-strip">
+            <div class="container">
+                <div class="image-strip-inner">
+                    <img src="images/healthylifestyle.jpeg" alt="Healthy Lifestyle">
+                    <img src="images/healthyplan.jpeg" alt="Healthy Plan">
+                    <div class="image-strip-text">
+                        <h2>Small Steps, Big Results</h2>
+                        <p>You do not need to change everything at once. Pick one healthy habit this week and do it every day. After 21 days it becomes automatic. That is how lasting wellness is built.</p>
+                        <button class="btn" onclick="showPage('bmi')">Check Your BMI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- End Tips Page -->
+
+
+    <!-- =============================================
+         PAGE: CONTACT  (NEW)
+         ============================================= -->
+    <div id="page-contact" class="page">
+
+        <!-- Page header banner -->
+        <div class="page-header" style="background: linear-gradient(135deg, #e8f8ef 0%, #ede8ff 100%);">
+            <h1>Contact Us</h1>
+            <p>Have a question or feedback? We would love to hear from you. Fill in the form and we will get back to you shortly.</p>
+        </div>
+
+        <div class="container">
+            <div class="contact-wrapper">
+
+                <!-- ---- LEFT: Contact Info Boxes ---- -->
+                <div class="contact-info">
+
+                    <div class="contact-info-item">
+                        <h4>Email</h4>
+                        <p>hello@nutriguide.com</p>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <h4>Phone</h4>
+                        <p>+1 (800) 123-4567</p>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <h4>Location</h4>
+                        <p>Wellness Centre, Health Avenue, Colombo</p>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <h4>Working Hours</h4>
+                        <p>Monday – Friday: 9 AM – 6 PM</p>
+                    </div>
+
+                </div>
+                <!-- End contact info -->
+
+
+                <!-- ---- RIGHT: Contact Form Card ---- -->
+                <div class="contact-form-card">
+
+                    <h3>Send Us a Message</h3>
+                    <p class="subtitle">All fields are required</p>
+
+                    <!-- Name field -->
+                    <div class="form-group">
+                        <label for="contactName">Full Name</label>
+                        <input type="text" id="contactName" placeholder="e.g. John Smith">
+                    </div>
+
+                    <!-- Email field -->
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" placeholder="e.g. john@email.com">
+                    </div>
+
+                    <!-- Subject field -->
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" placeholder="e.g. Question about diet plans">
+                    </div>
+
+                    <!-- Message field -->
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" placeholder="Write your message here..."></textarea>
+                    </div>
+
+                    <!-- Error message box -->
+                    <div class="error-msg" id="contactError"></div>
+
+                    <!-- Submit button -->
+                    <button class="btn btn-full" onclick="submitContact()">Send Message</button>
+
+                    <!-- Success message (shown after valid submit) -->
+                    <div class="contact-success" id="contactSuccess">
+                        Your message has been sent successfully. We will get back to you within 24 hours.
+                    </div>
+
+                </div>
+                <!-- End contact form card -->
+
+            </div>
+        </div>
+
+    </div>
+    <!-- End Contact Page -->
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 NutriGuide – Smart Diet &amp; Wellness. All rights reserved.</p>
+    </footer>
+
+
+    <!-- =============================================
+         JAVASCRIPT
+         1. showPage()     — switches pages
+         2. calculateBMI() — BMI formula + advice
+         3. submitContact() — contact form validation
+         ============================================= -->
+    <script>
+
+        /* ---- 1. PAGE SWITCHER ---- */
+        function showPage(pageName) {
+            var pages = document.querySelectorAll('.page');
+            pages.forEach(function(p) { p.classList.remove('active'); });
+
+            var links = document.querySelectorAll('.nav-links a');
+            links.forEach(function(l) { l.classList.remove('active'); });
+
+            document.getElementById('page-' + pageName).classList.add('active');
+            document.getElementById('nav-' + pageName).classList.add('active');
+
+            window.scrollTo(0, 0);
+        }
+
+
+        /* ---- 2. BMI CALCULATOR ---- */
+        function calculateBMI() {
+            var age    = document.getElementById('age').value;
+            var gender = document.getElementById('gender').value;
+            var height = parseFloat(document.getElementById('height').value);
+            var weight = parseFloat(document.getElementById('weight').value);
+
+            var errorBox  = document.getElementById('bmiError');
+            var resultBox = document.getElementById('bmiResult');
+
+            if (!age || !gender || !height || !weight) {
+                errorBox.textContent = 'Please fill in all fields before calculating.';
+                errorBox.style.display = 'block';
+                resultBox.style.display = 'none';
+                return;
+            }
+            if (age < 1 || age > 120) {
+                errorBox.textContent = 'Please enter a valid age between 1 and 120.';
+                errorBox.style.display = 'block';
+                resultBox.style.display = 'none';
+                return;
+            }
+            if (height < 50 || height > 250) {
+                errorBox.textContent = 'Please enter a valid height between 50 and 250 cm.';
+                errorBox.style.display = 'block';
+                resultBox.style.display = 'none';
+                return;
+            }
+            if (weight < 10 || weight > 400) {
+                errorBox.textContent = 'Please enter a valid weight between 10 and 400 kg.';
+                errorBox.style.display = 'block';
+                resultBox.style.display = 'none';
+                return;
+            }
+
+            errorBox.style.display = 'none';
+
+            var heightM = height / 100;
+            var bmi = (weight / (heightM * heightM)).toFixed(1);
+
+            var category, labelStyle, borderColor, title, advice;
+
+            if (bmi < 18.5) {
+                category    = 'Underweight';
+                labelStyle  = 'background:#dceffa;color:#1a6e9e;';
+                borderColor = '#1a6e9e';
+                title       = 'Advice — Underweight';
+                advice = [
+                    'Eat high-calorie, nutritious foods such as nuts, avocados, and whole grains',
+                    'Include milk, dairy products, and lean protein in every meal',
+                    'Eat 5 to 6 smaller meals throughout the day',
+                    'Add healthy fats like peanut butter, olive oil, and cheese',
+                    'Do light exercises such as walking and yoga to build strength',
+                    'Speak with a doctor or dietitian for a personalised plan'
+                ];
+            } else if (bmi <= 24.9) {
+                category    = 'Normal Weight';
+                labelStyle  = 'background:#d9f5e7;color:#2a7a50;';
+                borderColor = '#2a7a50';
+                title       = 'Advice — Normal Weight';
+                advice = [
+                    'Maintain a balanced diet with fruits, vegetables, and whole grains',
+                    'Exercise regularly — at least 30 minutes a day',
+                    'Stay hydrated by drinking 8 glasses of water daily',
+                    'Get 7 to 9 hours of sleep every night',
+                    'Monitor your BMI every few months to stay on track'
+                ];
+            } else if (bmi <= 29.9) {
+                category    = 'Overweight';
+                labelStyle  = 'background:#fde9d3;color:#a05a10;';
+                borderColor = '#a05a10';
+                title       = 'Advice — Overweight';
+                advice = [
+                    'Reduce sugar, fried foods, and processed snacks',
+                    'Fill half your plate with vegetables at every meal',
+                    'Eat lean proteins like chicken, fish, eggs, and lentils',
+                    'Exercise daily — try walking, cycling, or swimming',
+                    'Drink water instead of sugary drinks',
+                    'Avoid eating late at night'
+                ];
+            } else {
+                category    = 'Obese';
+                labelStyle  = 'background:#fadadd;color:#a02020;';
+                borderColor = '#a02020';
+                title       = 'Advice — Obese';
+                advice = [
+                    'Consult a doctor or dietitian for a structured plan',
+                    'Reduce daily calorie intake gradually and safely',
+                    'Avoid all sugary drinks and ultra-processed food',
+                    'Start with low-impact exercise such as walking or swimming',
+                    'Monitor your blood pressure and blood sugar regularly',
+                    'Set small, achievable weekly goals'
+                ];
+            }
+
+            var numEl = document.getElementById('bmiNumber');
+            numEl.textContent = bmi;
+            numEl.style.color = borderColor;
+
+            var labelEl = document.getElementById('bmiLabel');
+            labelEl.textContent = category;
+            labelEl.style.cssText = labelStyle + 'padding:6px 22px;border-radius:30px;display:inline-block;font-weight:700;font-size:1.1rem;';
+
+            document.getElementById('adviceTitle').textContent = title;
+            document.getElementById('adviceBox').style.borderLeftColor = borderColor;
+
+            var listEl = document.getElementById('adviceList');
+            listEl.innerHTML = '';
+            advice.forEach(function(item) {
+                var li = document.createElement('li');
+                li.textContent = item;
+                listEl.appendChild(li);
+            });
+
+            resultBox.style.display = 'block';
+        }
+
+
+        /* ---- 3. CONTACT FORM VALIDATION ---- */
+        /* Runs when the Send Message button is clicked */
+        function submitContact() {
+
+            /* Get values from the contact form */
+            var name    = document.getElementById('contactName').value.trim();
+            var email   = document.getElementById('contactEmail').value.trim();
+            var subject = document.getElementById('contactSubject').value.trim();
+            var message = document.getElementById('contactMessage').value.trim();
+
+            var errorBox   = document.getElementById('contactError');
+            var successBox = document.getElementById('contactSuccess');
+
+            /* Check all fields are filled */
+            if (!name || !email || !subject || !message) {
+                errorBox.textContent = 'Please fill in all fields before sending.';
+                errorBox.style.display = 'block';
+                successBox.style.display = 'none';
+                return;
+            }
+
+            /* Basic email format check */
+            if (!email.includes('@') || !email.includes('.')) {
+                errorBox.textContent = 'Please enter a valid email address.';
+                errorBox.style.display = 'block';
+                successBox.style.display = 'none';
+                return;
+            }
+
+            /* All good — hide error, show success message */
+            errorBox.style.display = 'none';
+            successBox.style.display = 'block';
+
+            /* Clear the form fields after submission */
+            document.getElementById('contactName').value    = '';
+            document.getElementById('contactEmail').value   = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+
+    </script>
+
+</body>
+</html>
